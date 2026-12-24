@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Jardim das Memórias</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='game.js') }}">
+    </script>
+</head>
+
+<body>
+    <main id="game">
+
+        <div id="scenery" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="hill hill1"></div>
+            <div class="hill hill2"></div>
+        </div>
+
+        <div id="plants" aria-hidden="true"></div>
+        <div id="particles" aria-hidden="true"></div>
+
+        <button id="sound" class="sound"
+                aria-label="Ativar ou desativar música">
+            ♪
+        </button>
+
+        <section id="intro" class="panel">
+            <div class="game-icon">🐱</div>
+
+            <h1>Jardim dos Gatinhos</h1>
+
+            <p>
+                Um pequeno desafio de primavera.
+                Ajude o gatinho a encontrar cinco flores.
+            </p>
+
+            <button id="start" class="primary">
+                Jogar
+            </button>
+        </section>
+
+        <section id="challenge" hidden>
+            <div class="hud">
+                <span id="score">Flores: 0/5</span>
+                <div class="progress">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+
+            <p class="hint">Toque nas flores para coletá-las.</p>
+
+            <div id="cat" aria-hidden="true">🐱</div>
+
+            <div id="field"></div>
+        </section>
+
+        <section id="surprise" class="panel" hidden>
+            <div class="big-heart">♥</div>
+
+            <h2>Uma última coisa...</h2>
+
+            <p>Esse jardim guardava algo especial.</p>
+
+            <button id="reveal" class="primary">
+                Descobrir
+            </button>
+        </section>
+
+        <section id="memories" class="panel" hidden>
+            <div id="memory-number"></div>
+
+            <img id="memory-photo"
+                 alt="Uma lembrança especial">
+
+            <h2 id="memory-title"></h2>
+            <p id="memory-text"></p>
+
+            <button id="next" class="primary">
+                Continuar
+            </button>
+        </section>
+
+        <section id="ending" class="panel" hidden>
+            <div class="big-heart">♥</div>
+
+            <h1>Feliz aniversário!</h1>
+
+            <p id="final-message"></p>
+
+            <button id="replay" class="primary">
+                Jogar novamente
+            </button>
+        </section>
+
+        <audio id="music" loop preload="none"
+               src="{{ url_for('static', filename='musica/violin.mp3') }}">
+        </audio>
+
+    </main>
+</body>
+</html>

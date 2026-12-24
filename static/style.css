@@ -1,0 +1,369 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #46314e;
+    --pink: #ed689b;
+    --purple: #9c72cf;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    color: var(--ink);
+    background: #ffe6f1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid #7144a1;
+    outline-offset: 4px;
+}
+
+#game {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 18px 80px;
+    background: linear-gradient(
+        180deg,
+        #a6ddff 0%,
+        #e6d5ff 42%,
+        #ffe2e9 72%,
+        #b5e9a4 100%
+    );
+    transition: background 1s;
+}
+
+#scenery,
+#plants,
+#particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#scenery {
+    z-index: -2;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #fff1aa;
+    box-shadow: 0 0 45px #fff0b9;
+}
+
+.cloud {
+    position: absolute;
+    width: 110px;
+    height: 32px;
+    border-radius: 50px;
+    background: #ffffffaa;
+    animation: drift 9s ease-in-out infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 50px;
+    height: 50px;
+    left: 15px;
+    bottom: 6px;
+}
+
+.cloud::after {
+    width: 35px;
+    height: 35px;
+    right: 12px;
+    bottom: 4px;
+}
+
+.cloud1 {
+    top: 13%;
+    left: 7%;
+}
+
+.cloud2 {
+    top: 29%;
+    right: 7%;
+    transform: scale(.7);
+    animation-delay: -4s;
+}
+
+.hill {
+    position: absolute;
+    width: 130%;
+    height: 28%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill1 {
+    bottom: -4%;
+    left: -35%;
+    background: #9ed591;
+    transform: rotate(5deg);
+}
+
+.hill2 {
+    bottom: -13%;
+    right: -30%;
+    background: #72b77d;
+    transform: rotate(-5deg);
+}
+
+.panel {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 460px);
+    padding: clamp(24px, 5vw, 42px);
+    text-align: center;
+    background: #fff9f4e8;
+    border: 2px solid #ffffffd9;
+    border-radius: 30px;
+    box-shadow: 0 12px 35px #71578525;
+    animation: appear .7s ease both;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    line-height: 1.12;
+}
+
+h2 {
+    font-size: clamp(23px, 5vw, 32px);
+}
+
+p {
+    line-height: 1.6;
+    margin: 16px 0;
+}
+
+.game-icon {
+    font-size: 72px;
+    animation: bob 2.5s ease-in-out infinite alternate;
+    margin-bottom: 14px;
+}
+
+.primary {
+    color: white;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-weight: bold;
+    font-size: 17px;
+    box-shadow: 0 5px 14px #ad699d44;
+    transition: transform .2s;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+}
+
+.sound {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffffc9;
+    color: var(--ink);
+    font-size: 23px;
+}
+
+#challenge {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.hud {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: min(210px, 55%);
+    padding: 12px 16px;
+    background: #fff9f4df;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.progress {
+    margin-top: 8px;
+    height: 9px;
+    background: #e8d9ed;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #ed83aa, #a680dc);
+    transition: width .4s;
+}
+
+.hint {
+    position: absolute;
+    top: 95px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+}
+
+#field {
+    position: absolute;
+    inset: 145px 20px 110px;
+}
+
+.flower {
+    position: absolute;
+    background: transparent;
+    font-size: clamp(38px, 9vw, 55px);
+    padding: 8px;
+    transform: translate(-50%, -50%);
+    animation: flowerBob 2s ease-in-out infinite alternate;
+}
+
+#cat {
+    position: absolute;
+    left: 10%;
+    bottom: 8%;
+    font-size: 58px;
+    transition: left .6s ease, bottom .6s ease;
+    animation: bob 2s ease-in-out infinite alternate;
+}
+
+.plant {
+    position: absolute;
+    bottom: -10px;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite alternate;
+    font-size: clamp(28px, 7vw, 54px);
+}
+
+.big-heart {
+    font-family: Georgia, serif;
+    color: #ed5289;
+    font-size: clamp(90px, 25vw, 160px);
+    line-height: 1.1;
+    text-shadow: 0 0 30px #ff92b9aa;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+#memory-photo {
+    display: block;
+    width: 100%;
+    max-height: 43vh;
+    object-fit: contain;
+    border-radius: 18px;
+    background: #f4e6f1;
+    margin: 12px 0 20px;
+}
+
+#memory-number {
+    color: #82578f;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#particles {
+    z-index: 4;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp 2.8s ease-out forwards;
+}
+
+#game.celebration {
+    background: linear-gradient(
+        160deg, #ffd3e4, #d7c1ff, #ffe9bd
+    );
+}
+
+@keyframes drift {
+    from { translate: -12px 0; }
+    to { translate: 22px 0; }
+}
+
+@keyframes bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+@keyframes sway {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(7deg); }
+}
+
+@keyframes flowerBob {
+    from { translate: 0 0; }
+    to { translate: 0 -9px; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-180px) rotate(35deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
