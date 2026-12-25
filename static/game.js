@@ -44,7 +44,7 @@ const CONFIG = {
         }
     ],
 
-    mensagemFinal: "Hoje o dia é seu, o dia que me trouxe alguém tão especial como você, que transforma todos os meus dias. Eu agradeço muito por ter você na minha vida. Você é muito especial para mim, quero que você sempre se sinta confortável comigo. Eu amo muito você! FELIZ ANIVERSÁRIO!!"
+    mensagemFinal: "Hoje o dia é seu, o dia que me trouxe alguém tão especial como você, que transforma todos os meus dias. Eu agradeço muito por ter você na minha vida. Você é muito especial para mim, quero que você sempre se sinta confortável comigo. A cada dia que passa eu tenho mais certeza de que você é quem eu quero passar o resto da vida, cada brincadeira, cada sorriso, cada olhar, tudo me leva até você. Todo momento que passamos juntos vai nos formando e deixando tudo ainda mais especial. Te desejo tudo de melhor sempre, e sempre vou te dar o meu melhor. Eu amo muito você! FELIZ ANIVERSÁRIO!!"
 };
 
 const $ = id => document.getElementById(id);
