@@ -5,22 +5,42 @@ const CONFIG = {
         {
             foto: "foto1.jpg",
             titulo: "O começo",
-            frase: "Ninguém imaginava que dessa turma sairia um casal."
+            frase: "Desde o começo eu sonhava em ter você pra sempre."
         },
         {
-            foto: "foto2.jpg",
-            titulo: "Um dia especial",
-            frase: "Pela primeira vez saímos juntos, nem acreditava que eu tinha conseguido."
-        },
-        {
-            foto: "foto3.jpg",
-            titulo: "Uma lembrança",
-            frase: "Eu nem acreditei quando aconteceu, finalmente viramos nós."
+            foto: "foto8.jpg",
+            titulo: "E assim foi indo",
+            frase: "A gente começou a fazer mais coisas juntos, e meu amor crescia junto."
         },
         {
             foto: "foto4.jpg",
-            titulo: "Nossa história",
-            frase: "Dois sonhos realizados ao mesmo tempo, e o principal era você."
+            titulo: "Com o tempo... a intimidade",
+            frase: "Quando começamos a ser realmente nós mesmos, eu tive certeza."
+        },
+        {
+            foto: "foto2.jpg",
+            titulo: "Eu e você, nós",
+            frase: "Você virou a minha escolha, agora sim tava perfeito."
+        },
+        {
+            foto: "foto6.jpg",
+            titulo: "Juntos é melhor",
+            frase: "Fazer as coisas junto com você virou costume, nada poderia ser melhor."
+        },
+        {
+            foto: "foto7.jpg",
+            titulo: "Memórias",
+            frase: "Tantas coisas que vivemos juntos, experiências novas chegavam a todo vapor."
+        },
+        {
+            foto: "foto5.jpg",
+            titulo: "Fiel escudeira",
+            frase: "Você me acompanhava em todas as conquistas e me apoiava em todas as dificuldades."
+        },
+        {
+            foto: "foto3.jpg",
+            titulo: "Mais que um sonho",
+            frase: "Tantos sonhos vividos, e o principal era você."
         }
     ],
 
